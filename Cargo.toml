@@ -1,0 +1,35 @@
+[package]
+name = "matrix-sim"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency host-side simulator and A/B experiment for the UNO Q 8x13 monochrome blue LED matrix: binary frames, temporal piece codes, dithering feasibility, ASCII and PNG frame dumps."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["display", "simulation", "no-std", "embedded", "chess"]
+categories = ["embedded", "simulation"]
+rust-version = "1.70"
+repository = "https://github.com/SuperInstance/matrix-sim"
+documentation = "https://docs.rs/matrix-sim"
+homepage = "https://crates.io/crates/matrix-sim"
+publish = true
+exclude = [
+    "frames/*",
+    "off-duty.md",
+]
+
+[lib]
+name = "matrix_sim"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "matrix-sim"
+path = "src/bin/matrix-sim.rs"
+
+# Zero external dependencies by construction: no [dependencies] table.
+
+[profile.release]
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
